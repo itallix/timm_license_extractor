@@ -25,21 +25,23 @@ class License:
 class LlmLicenseExtractor:
     """A single OpenAI chat completion configured with one system prompt."""
 
-    def __init__(self, client, prompt: Prompt, model: str = "gpt-4o-mini"):
+    def __init__(self, client, prompt: Prompt, model: str = "gpt-5-mini"):
         self._client = client
         self._prompt = prompt
         self._model = model
 
     def identifier_for(self, content: str) -> str:
         start = time.perf_counter()
-        completion = self._client.chat.completions.create(
+        kwargs = dict(
             model=self._model,
             messages=[
                 {"role": "system", "content": self._prompt.text()},
                 {"role": "user", "content": content},
             ],
-            temperature=0,
         )
+        if not self._model.startswith("gpt-5"):
+            kwargs["temperature"] = 0
+        completion = self._client.chat.completions.create(**kwargs)
         identifier = completion.choices[0].message.content.strip()
         logger.info(
             "LLM {:<16} -> {:<20}  {:.2f}s  {} chars in",
