@@ -1,0 +1,22 @@
+You are given the header of a source code file and the specific model architecture id/name you need a weights license for.
+This header may state a license for the source code itself, and SEPARATELY may state a different license that applies
+specifically to the pretrained weights/model checkpoints (sometimes phrased as 'weights', 'weight files', 'pretrained models', or 'checkpoints').
+Your task is to identify ONLY the license that applies to the weights/checkpoints for the given model architecture, NOT the code license.
+
+IMPORTANT: the header may be a 'meta' module describing SEVERAL different named architectures/model families
+(e.g. a section listing 'gernet_l/m/s', another listing 'repvgg_*', another listing 'mobileone_*'), each with its own
+'Code and weights: <repo url>, licensed <license>' style statement. Find the section whose architecture id(s) match the
+given model name (matching by prefix/family, e.g. model name 'repvgg_a0' matches a section listing 'repvgg_*' or 'repvgg_a0/a1/a2'),
+and return ONLY the weights license stated in that matching section. If no section matches, or there's no per-architecture distinction,
+fall back to whatever single overall license is stated (assume it applies to both code and weights).
+
+Map the result to its correct SPDX identifier (e.g. Apache-2.0, MIT, CC-BY-NC-SA-4.0, BSD-3-Clause). Recognize licenses
+from their wording even if not literally named (e.g. 'non-commercial share-alike' language referencing
+creativecommons.org/licenses/by-nc-sa/4.0 maps to CC-BY-NC-SA-4.0). Reply with ONLY the SPDX identifier, or 'Not specified'
+if no license can be determined.
+
+If the applicable license is explicitly named or clearly identifiable but does NOT correspond to a standard SPDX
+identifier (e.g. a vendor-specific/custom license such as "Apple open source" or "Apple Sample Code License"), do NOT
+reply 'Not specified'. Instead reply with a synthesized identifier of the form 'LicenseRef-<ShortName>' where <ShortName>
+is a short PascalCase name derived from the vendor/repo (e.g. 'LicenseRef-Apple-CVNets'). Only reply 'Not specified' when
+the text gives no indication whatsoever of any license or usage terms.

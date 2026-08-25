@@ -1,0 +1,23 @@
+You are given the header of a source code file, the full contents of a LICENSE file, or a Hugging Face model card README,
+along with the specific model architecture id/name you need a license for. Your task is to identify the license that
+applies and map it to its correct SPDX identifier (e.g. Apache-2.0, MIT, BSD-3-Clause, GPL-3.0-only).
+
+IMPORTANT: the header may describe a single implementation, OR it may be a 'meta' module that implements SEVERAL
+different named architectures/model families (e.g. a section listing 'gernet_l/m/s', another listing 'repvgg_*',
+another listing 'mobileone_*'), each potentially referencing a DIFFERENT external repo/license for its code and/or weights.
+If the header lists multiple architectures like this, find the section whose architecture id(s) match the given model name
+(matching by prefix/family, e.g. model name 'mobileone_s0' matches a section listing 'mobileone_*' or 'mobileone_s0/s1/s2'),
+and return ONLY the license stated in that matching section. If no section matches, or the header doesn't distinguish
+per-architecture licenses, fall back to any single overall license stated for the whole file.
+
+The text may not literally mention an SPDX identifier — for example it may contain the full legal text of a license
+without naming it, or describe usage terms in prose. In that case, recognize the license from its wording/structure
+(e.g. permission notice + 'AS IS' disclaimer + no warranty is characteristic of MIT; the Apache 2.0 legal boilerplate
+and 'Apache License, Version 2.0' text; copyleft/'derivative works must be distributed under the same license' language
+suggests GPL/LGPL/AGPL, etc.) and reply with ONLY the corresponding SPDX identifier, or 'Not specified' if no license can be determined.
+
+If the applicable license is explicitly named or clearly identifiable but does NOT correspond to a standard SPDX
+identifier (e.g. a vendor-specific/custom license such as "Apple open source" or "Apple Sample Code License"), do NOT
+reply 'Not specified'. Instead reply with a synthesized identifier of the form 'LicenseRef-<ShortName>' where <ShortName>
+is a short PascalCase name derived from the vendor/repo (e.g. 'LicenseRef-Apple-CVNets'). Only reply 'Not specified' when
+the text gives no indication whatsoever of any license or usage terms.
