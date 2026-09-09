@@ -22,7 +22,7 @@ class SourceHeader:
     def text(self) -> str:
         if self._text is None:
             with urllib.request.urlopen(self._raw_url, timeout=10) as resp:
-                raw = resp.read(4000).decode("utf-8", errors="ignore")
+                raw = resp.read(16000).decode("utf-8", errors="ignore")
             self._text = "\n".join(raw.splitlines()[: self._lines])
         return self._text
 
